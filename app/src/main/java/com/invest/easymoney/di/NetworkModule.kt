@@ -40,11 +40,23 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideOkHttpClient(): OkHttpClient {
+    fun provideOkHttpClient(
+        agentAuthInterceptor: AgentAuthInterceptor,
+    ): OkHttpClient {
         val logging = HttpLoggingInterceptor().apply {
             level = HttpLoggingInterceptor.Level.BASIC
         }
         return OkHttpClient.Builder()
+            .addInterceptor(agentAuthInterceptor)
+            // Research runs several model calls; give only that endpoint a longer read window.
+            .addInterceptor { chain ->
+                val path = chain.request().url.encodedPath
+                if (path.endsWith("/agent/portfolio-research")) {
+                    chain.withReadTimeout(100, TimeUnit.SECONDS).proceed(chain.request())
+                } else {
+                    chain.proceed(chain.request())
+                }
+            }
             .addInterceptor(logging)
             .connectTimeout(20, TimeUnit.SECONDS)
             .readTimeout(20, TimeUnit.SECONDS)
@@ -118,5 +130,4 @@ object NetworkModule {
         return retrofit.create(BackendApiService::class.java)
     }
 }
-
 
