@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     agent_live_market_data: str = "false"
     groq_api_key: SecretStr | None = None
     groq_base_url: str = "https://api.groq.com/openai/v1"
-    groq_model: str = "openai/gpt-oss-20b"
+    groq_model: str = "qwen/qwen-2.5-32b"
     groq_timeout_seconds: float = Field(default=30, gt=0, le=300)
 
     agent_jwt_secret: SecretStr | None = Field(

@@ -93,7 +93,7 @@ async def test_request_shape() -> None:
     model = make_model(
         handler,
         base_url="https://example.test/openai/v1/",
-        model="openai/gpt-oss-20b",
+        model="qwen/qwen-2.5-32b",
     )
 
     await run(model)
@@ -102,7 +102,7 @@ async def test_request_shape() -> None:
     assert captured["method"] == "POST"
     assert captured["url"] == "https://example.test/openai/v1/chat/completions"
     assert captured["auth"] == f"Bearer {API_KEY}"
-    assert body["model"] == "openai/gpt-oss-20b"
+    assert body["model"] == "qwen/qwen-2.5-32b"
     assert body["response_format"] == {"type": "json_object"}
     assert body["temperature"] == 0.1
     assert body["max_completion_tokens"] > 0

@@ -34,7 +34,7 @@ class GroqDecisionModel:
         *,
         api_key: str,
         base_url: str = "https://api.groq.com/openai/v1",
-        model: str = "openai/gpt-oss-20b",
+        model: str = "qwen/qwen-2.5-32b",
         timeout_seconds: float = 30,
         http_client: httpx.AsyncClient | None = None,
         transport: httpx.AsyncBaseTransport | None = None,

@@ -25,7 +25,7 @@ def test_defaults(monkeypatch) -> None:
     assert settings.live_calls_enabled is False
     assert settings.groq_api_key is None
     assert settings.groq_base_url == "https://api.groq.com/openai/v1"
-    assert settings.groq_model == "openai/gpt-oss-20b"
+    assert settings.groq_model == "qwen/qwen-2.5-32b"
     assert settings.groq_timeout_seconds == 30
 
 
@@ -62,4 +62,3 @@ def test_api_key_is_not_exposed_in_repr(monkeypatch) -> None:
 
     assert "super-secret-value" not in repr(settings)
     assert "super-secret-value" not in str(settings)
-

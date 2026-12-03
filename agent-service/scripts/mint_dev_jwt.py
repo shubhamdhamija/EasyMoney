@@ -13,7 +13,7 @@ from app.auth.auth_models import AuthenticatedPrincipal
 from app.auth.jwt_service import JwtService
 from app.config.settings import Settings
 
-TTL_MINUTES = 45
+cnTTL_MINUTES = 7 * 24 * 60  # 7 days; local development only; debug builds, git-ignored local.properties
 
 
 def main() -> None:
